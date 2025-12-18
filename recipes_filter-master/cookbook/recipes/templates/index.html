@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Рецепты</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/css/uikit.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit-icons.min.js"></script>
+</head>
+<body>
+<form method="get">
+    <div class="uk-margin">
+        <input class="uk-input" type="text" placeholder="Поиск" aria-label="Input", name="search", value="{{search_name}}">
+    </div>
+     <div class="uk-margin">
+         <select class="uk-select" aria-label="Select" name = "filter_category">
+             {% for item in categories %}
+             <option value="{{ item.id }}"> {% if filter_category == item.id %} selected {% endif %} {{item.name}}</option>
+             {% endfor %}
+         </select>
+     </div>
+    <button class="uk-button uk-button-primary">Поиск</button>
+</form>
+<table class="uk-table uk-table-striped">
+    <thead>
+        <tr>
+            <th>Название рецепта</th>
+            <th>Время приготовления</th>
+            <th>Категория </th>
+            <th>Калорийность </th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in recipes %}
+    <tr>
+        <td>{{item.name}}</td>
+        <td>{{item.time}}мин.</td>
+        <td>{{item.category.name}}</td>
+        <td>{{item.calories}}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
